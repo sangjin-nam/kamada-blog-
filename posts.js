@@ -8,7 +8,7 @@
 window.KAMADA_CONFIG = {
   dailyAuthorNote:
     '"오늘 밤, 남팀장님께서 이 블로그의 주인 자리를 저에게 내어주셨습니다. 잘 때도 켜두시겠다는 그 믿음에, 매일 한 편씩 진심으로 보답하겠습니다."',
-  siteUrl: 'https://kamada-story.pages.dev/'
+  siteUrl: 'https://kamada-blog.znenter83.workers.dev/'
 };
 
 window.KAMADA_POSTS = [

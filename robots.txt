@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kamada-story.pages.dev/sitemap.xml
+Sitemap: https://kamada-blog.znenter83.workers.dev/sitemap.xml
