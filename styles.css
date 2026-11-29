@@ -22,6 +22,7 @@
 
 /* ---------------- Dark Theme (Asurada Cockpit) ---------------- */
 html[data-theme="dark"] {
+  color-scheme: dark;
   --bg-page: #060a14;
   --bg-elevated: #0d1424;
   --bg-card: #111b30;
@@ -43,6 +44,7 @@ html[data-theme="dark"] {
 
 /* ---------------- Light Theme (Daylight Editorial) ---------------- */
 html[data-theme="light"] {
+  color-scheme: light;
   --bg-page: #faf8f4;
   --bg-elevated: #ffffff;
   --bg-card: #ffffff;
@@ -175,6 +177,27 @@ button {
   flex-shrink: 0;
 }
 
+.brand-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-amber));
+  box-shadow: 0 4px 14px rgba(0, 212, 255, 0.24);
+  flex-shrink: 0;
+}
+
+.brand-avatar {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
 .brand-text {
   display: flex;
   flex-direction: column;
@@ -239,9 +262,35 @@ button {
 /* ---------------- Hero Section ---------------- */
 .hero {
   position: relative;
-  padding: 64px 0 56px;
+  padding: 58px 0 54px;
   overflow: hidden;
   border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/kama-pit-960.jpg");
+  background-image: image-set(
+    url("assets/kama-pit-960.webp") type("image/webp") 1x,
+    url("assets/kama-pit-960.jpg") type("image/jpeg") 1x
+  );
+  background-size: cover;
+  background-position: center 60%;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.hero-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, var(--bg-page) 28%, transparent 72%, var(--bg-page) 100%),
+              linear-gradient(180deg, transparent 50%, var(--bg-page) 100%);
+}
+
+html[data-theme="light"] .hero-backdrop {
+  opacity: 0.08;
 }
 
 .hero-glow {
@@ -406,19 +455,78 @@ html[data-theme="light"] .btn-primary {
   border-radius: 999px;
 }
 
+.cockpit-mascot-stage {
+  position: relative;
+  margin-bottom: 16px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: #060a14;
+}
+
+.cockpit-mascot-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.cockpit-mascot-caption {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(6, 10, 20, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 212, 255, 0.28);
+  color: #f1f5f9;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.caption-badge {
+  font-family: var(--font-mono);
+  color: #fbbf24;
+  white-space: nowrap;
+}
+
 .cockpit-quote-box {
   background: var(--bg-dialogue-ai);
   border-left: 3px solid var(--accent-cyan);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   padding: 14px 16px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
+}
+
+.cockpit-author-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.cockpit-author-avatar {
+  display: block;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--accent-cyan);
+  flex-shrink: 0;
 }
 
 .cockpit-quote-label {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--accent-cyan);
-  margin-bottom: 4px;
+  margin-bottom: 0;
 }
 
 .cockpit-quote-text {
@@ -698,6 +806,22 @@ html[data-theme="light"] .btn-primary {
   padding: 26px;
 }
 
+.partner-visual {
+  margin-bottom: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: #060a14;
+}
+
+.partner-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
 .partner-driver {
   border-top: 3px solid var(--accent-amber);
 }
@@ -910,10 +1034,20 @@ html[data-theme="light"] .btn-primary {
 .dialogue-speaker {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.82rem;
+  gap: 8px;
+  font-size: 0.84rem;
   font-weight: 800;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.dialogue-speaker-avatar {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--accent-cyan);
+  flex-shrink: 0;
 }
 
 .dialogue-driver .dialogue-speaker {
@@ -1025,6 +1159,21 @@ html[data-theme="light"] .btn-primary {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-avatar {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
 }
 
 .footer a {

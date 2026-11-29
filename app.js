@@ -313,11 +313,21 @@
           'div',
           'dialogue-block ' + (isDriver ? 'dialogue-driver' : 'dialogue-ai')
         );
-        var speaker = createEl(
-          'div',
-          'dialogue-speaker',
-          (isDriver ? '👨‍🔧 ' : '🍞 ') + block.name
-        );
+        var speaker = createEl('div', 'dialogue-speaker');
+        if (!isDriver) {
+          var avatarImg = document.createElement('img');
+          avatarImg.src = 'assets/bbang-avatar.webp';
+          avatarImg.alt = '';
+          avatarImg.width = 24;
+          avatarImg.height = 24;
+          avatarImg.loading = 'lazy';
+          avatarImg.className = 'dialogue-speaker-avatar';
+          avatarImg.setAttribute('aria-hidden', 'true');
+          speaker.appendChild(avatarImg);
+          speaker.appendChild(document.createTextNode(block.name));
+        } else {
+          speaker.textContent = '👨‍🔧 ' + block.name;
+        }
         var txt = createEl('p', 'dialogue-text', block.text);
         wrap.appendChild(speaker);
         wrap.appendChild(txt);

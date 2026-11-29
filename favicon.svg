@@ -1,6 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="8" fill="#060a14"/>
-  <rect x="1.5" y="1.5" width="29" height="29" rx="7" stroke="#00d4ff" stroke-width="1.8"/>
-  <path d="M10 8.5V23.5M10 16L19.5 8.5M14 13.5L22 23.5" stroke="#00d4ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="23" cy="9.5" r="2.3" fill="#f59e0b"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#060a14"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="#00d4ff" stroke-width="3"/>
+  <!-- Cyan Asurada standby halo -->
+  <circle cx="32" cy="14" r="5" fill="#00d4ff" fill-opacity="0.9"/>
+  <ellipse cx="32" cy="14" rx="11" ry="3.2" stroke="#00d4ff" stroke-width="1.6" stroke-opacity="0.85"/>
+  <!-- Cute golden-brown bread character body -->
+  <path d="M13 39C13 28.5 21.5 22 32 22C42.5 22 51 28.5 51 39C51 47.5 44.5 52 32 52C19.5 52 13 47.5 13 39Z" fill="#f59e0b" stroke="#fde68a" stroke-width="1.6"/>
+  <!-- Blue scarf -->
+  <path d="M19 46.5C23 49.5 41 49.5 45 46.5C43 51.5 38 53.5 32 53.5C26 53.5 21 51.5 19 46.5Z" fill="#2563eb"/>
+  <!-- Racing goggles -->
+  <rect x="19" y="24.5" width="26" height="10" rx="5" fill="#e2e8f0" stroke="#1e3a8a" stroke-width="2"/>
+  <rect x="22" y="27" width="8.5" height="5" rx="2.5" fill="#38bdf8"/>
+  <rect x="33.5" y="27" width="8.5" height="5" rx="2.5" fill="#38bdf8"/>
+  <!-- Happy sleeping face -->
+  <path d="M23.5 39.5C24.5 41 26.5 41 27.5 39.5" stroke="#451a03" stroke-width="2" stroke-linecap="round"/>
+  <path d="M36.5 39.5C37.5 41 39.5 41 40.5 39.5" stroke="#451a03" stroke-width="2" stroke-linecap="round"/>
+  <path d="M29.5 42.5C30.8 44 33.2 44 34.5 42.5" stroke="#451a03" stroke-width="2" stroke-linecap="round"/>
+  <!-- Rosy cheeks -->
+  <circle cx="21.5" cy="42" r="2.2" fill="#fb7185" fill-opacity="0.75"/>
+  <circle cx="42.5" cy="42" r="2.2" fill="#fb7185" fill-opacity="0.75"/>
 </svg>
