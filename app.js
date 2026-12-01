@@ -6,7 +6,24 @@
 (function () {
   'use strict';
 
-  var posts = Array.isArray(window.KAMADA_POSTS) ? window.KAMADA_POSTS : [];
+  var rawPosts = Array.isArray(window.KAMADA_POSTS) ? window.KAMADA_POSTS : [];
+  var isPreviewAll = false;
+  try {
+    isPreviewAll = new URLSearchParams(window.location.search).get('preview') === 'all';
+  } catch (e) {
+    isPreviewAll = false;
+  }
+
+  function isPostPublished(post) {
+    if (isPreviewAll) return true;
+    var publishTarget = post.publishAt || (post.date ? post.date + 'T00:00:00+09:00' : '');
+    if (!publishTarget) return true;
+    var publishTime = new Date(publishTarget).getTime();
+    if (Number.isNaN(publishTime)) return true;
+    return Date.now() >= publishTime;
+  }
+
+  var posts = rawPosts.filter(isPostPublished);
   var config = window.KAMADA_CONFIG || {};
 
   var state = {
